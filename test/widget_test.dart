@@ -1,26 +1,26 @@
-//A simple test that verifies the app loads and displays the business list screen
-
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:geny_practical/app.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:geny_practical/data/models/business.dart';
+import 'package:geny_practical/widgets/business_card.dart';
 
 void main() {
-  testWidgets('App loads and displays business list screen', (
+  testWidgets('BusinessCard displays business information correctly', (
     WidgetTester tester,
   ) async {
-    // Mock SharedPreferences
-    SharedPreferences.setMockInitialValues({});
-    final prefs = await SharedPreferences.getInstance();
+    final testBusiness = Business(
+      id: 'test_123',
+      name: 'Test Business',
+      location: 'Test City',
+      contactNumber: '+1234567890',
+      lastUpdated: DateTime.now(),
+    );
 
-    // Build our app
-    await tester.pumpWidget(MyApp(sharedPreferences: prefs, dio: Dio()));
+    await tester.pumpWidget(
+      MaterialApp(home: Scaffold(body: BusinessCard(business: testBusiness))),
+    );
 
-    // Verify the app bar title is displayed
-    expect(find.text('Business Cards'), findsOneWidget);
-
-    // Verify loading indicator is shown initially
-    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    expect(find.text('Test Business'), findsOneWidget);
+    expect(find.text('Test City'), findsOneWidget);
+    expect(find.text('+1234567890'), findsOneWidget);
   });
 }
