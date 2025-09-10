@@ -6,6 +6,7 @@ import '../widgets/business_card.dart';
 import '../widgets/empty_widget.dart';
 import '../widgets/geny_error_widget.dart';
 import '../widgets/loading_widget.dart';
+import 'business_detail_screen.dart';
 
 class BusinessListScreen extends StatefulWidget {
   const BusinessListScreen({super.key});
@@ -69,7 +70,16 @@ class _BusinessListScreenState extends State<BusinessListScreen> {
                 final business = businesses[index];
                 return BusinessCard(
                   business: business,
-                  onTap: () {}, //Implement a details screen
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder:
+                            (context) =>
+                                BusinessDetailScreen(business: business),
+                      ),
+                    );
+                  }, //Implement a details screen
                 );
               },
             ),
