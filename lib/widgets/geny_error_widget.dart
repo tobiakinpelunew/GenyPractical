@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
-class ErrorWidget extends StatelessWidget {
+class GenyErrorWidget extends StatelessWidget {
   final String message;
   final VoidCallback onRetry;
 
-  const ErrorWidget({super.key, required this.message, required this.onRetry});
+  const GenyErrorWidget({
+    super.key,
+    required this.message,
+    required this.onRetry,
+  });
 
   @override
   Widget build(BuildContext context) {
